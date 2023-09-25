@@ -173,6 +173,23 @@ Otro protocolo que se volvió pertinente utilizar en el laboratorio, fue uno que
 
 Para configurar PAT se debe de acceder al dispositivo que se desea configurar, en el apartado de command line y utilizar los siguientes comandos. Cabe aclarar que el grupo de trabajo con solo una IPV4 adress con el fin que múltiples Hosts usen solo una sola IP pública. Ahora bien, los pasos para lograr esto son: el comando "ip nat inside source list 1 interface "puerto por el cual llegara la información de los hosts" overload". Luego de este comando se deberá de dar acceso a la red de la cual llegaran los hosts, e.j todos los hosts de guest se encuentran en la vlan guest, por lo cual se le deberá de dar acceso a esta vlan, con el fin de que todos los hosts de esta red sean traducidos al llagar al dispositivo que se está configurando. Esto con el comando "acces-list 1 permit "ip de la red" y la máscara de subred volteada o la WiLD CARD. El proceso se finaliza con: "interface "puerto de entrada" (e.j serial)", "ip nat inside" e "interface "puerto de salida" (e.j serial)", "ip nat outside". Una vez acabado, se deberá de realizar el mismo proceso para todas aquellas redes que desea que la información de sus hosts sea traducida.
 
+##### 3.2.5.3 Configuración Protocolo Tunneling
+
+En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexion entre la Intranet Mad con las otras redes es nesesario configurar este protocolo.
+
+Para configurar Tunneling es nesesario identificar dos routers los cuales llamaremos fronterisos estos routers deven de sportar Dual Stack ya que seran nuestro puntos de entrada y salida del tunnel y donde ocurrira el ecampsulamiento. En la topologia, los  routes que mejor cumplen esta funcion son ISP_BOG y ISP_ESP dado que se ecuentran coenctados por un lado a las redes IPV6 y a su vez a la red Ipv4. Una vez identificado estos routers se debe de configurar el router de entrada en el cual se realizara la ecapsulacion de la red Ipv6 en Ipv4. Dicha configuracion deve de realizarce en el comand line y utilizar los siguientes comandos: interface tunnel 10, ipv6 address (dirección IPv6), tunnel source (puerto de entrada de la informacion IPv6) y tunnel destination (dirección IPv4 del punto de salida). Ahora bien, dado que se esta trabando meidante el Protocolo OSPF se debe de agregar un comando mas para que el rpotocolo utilice la nueva interfaz de tunel creada por medio del comando: Ipv6 ospf 10 area 0. Una vez acabada esta configuracion se deve de replicar la misma configuracion en el router de salida. El espacio de direccionamiento ipv6 utilizado en el router ISP_BOG es 2001:1200:C1:3::1/64 mientras que el de el router ISP_EPS es 2001:1200:D1:3::1/64.
+
+
+
+
+
+
+
+ router tunnel 0
+ipv6 address <dirección IPv6 del extremo IPv4> <máscara de subred en formato largo>
+tunnel source <dirección IPv4 del punto de entrada>
+tunnel destination <dirección IPv4 del punto de salida>
+
 ### 3.3 Verificación General
 
 #### 3.3.1 Verificación routers y Switches
