@@ -66,10 +66,10 @@ Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acc
 ![Imagen]()
 > Imagen - Direccionamiento Intranet
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/b6c326eb256f32f6551cfa27e0ee0ba46a957e52/Direccionamiento%201.png)
+![Imagen]()
 > Imagen - Direccionamiento
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/b6c326eb256f32f6551cfa27e0ee0ba46a957e52/Direccionamiento%202.png)
+![Imagen]()
 > Imagen- Direccionamiento Internet
 
  
