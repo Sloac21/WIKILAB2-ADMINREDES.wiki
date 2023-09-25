@@ -45,7 +45,7 @@ Terminado el Subneteo de las redes IPv6, se realizó el proceso para el direccio
 Toda esta información, de los cuatro procesos realizados, se encuentra organizada e ilustrada en la Tabla de Subneteo (Imagen 3), construida a partir de los procesos mencionados anteriormente.
 
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/b6c326eb256f32f6551cfa27e0ee0ba46a957e52/Subneteo.png)
+![Imagen]()
 > Imagen - Tabla de subneteo.
 
 
@@ -63,7 +63,7 @@ Por el contrario, la configuración estática se aplica a dispositivos intermedi
 Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acceder a él. Sin embargo, perderíamos acceso al servidor si esta dirección cambiará. Por ejemplo, si la dirección del servidor web cambiara constantemente, tendríamos que actualizar el servidor DNS constantemente, lo cual sería ineficiente y inconveniente.
 
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/b6c326eb256f32f6551cfa27e0ee0ba46a957e52/Direccionamiento.png)
+![Imagen]()
 > Imagen - Direccionamiento Intranet
 
 ![Imagen](https://github.com/Sloac21/WikiLab1/blob/b6c326eb256f32f6551cfa27e0ee0ba46a957e52/Direccionamiento%201.png)
