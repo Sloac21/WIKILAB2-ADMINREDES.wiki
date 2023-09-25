@@ -21,7 +21,7 @@ Dejando aquellos dispositivos que pertencen a la segunda categoria, los disposit
 
 En la siguiente imagen (Imagen 1) los dispositivos terminales (u hosts) se identifican con un círculo de color rojo y los intermedios con un círculo de color azul.
 
-![Imagen 1](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/147c5503eb6571a0a8b1f798df3c679cfea479ec/Elementos%20de%20RED.png<)
+![Imagen 1](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/147c5503eb6571a0a8b1f798df3c679cfea479ec/Elementos%20de%20RED.png)
 > Imagen 1 - Elementos de Red.
 
 
