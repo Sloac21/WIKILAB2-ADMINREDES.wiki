@@ -91,32 +91,33 @@ Para llevar a cabo la configuración inicial de los switches, se accedió al apa
 
 #### 3.1.2 Configuración Hosts
 
-En ambas Intranets (BOG Y MAD) se configuraron servidores con el protocolo DHCP el cual permite que la configuración de los hosts sea casi inmediata. Por un lado, la configuración de los PC's es sencilla, ya que solo se debe de seleccionar la opción de DHCP en "Config, logrando así que el servidor haga su trabajo y se le asigne la información de direccionamiento de manera automática e inmediata. Por el lado de las impresoras, el proceso es muy similar al de los PC's, sin embargo, en este caso se debe de entrar al apartado de "Interface" y activar la opción de DHCP. Para los teléfonos...
+Se implementó el protocolo DHCP en los servidores de ambas intranets (BOG Y MAD), lo que facilita la configuración de hosts de manera casi instantánea. Por un lado, la configuración de los PC es sencilla, ya que solo se debe seleccionar la opción DHCP en "Config", lo que permite al servidor realizar su trabajo y asignarle la información de direccionamiento de manera automática e instantánea. En las impresoras, el procedimiento es muy similar al de los PC, pero en este caso se debe acceder al menú "Interface" y seleccionar la opción DHCP. para teléfonos...
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Basica%20PC1.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Hosts.png?raw=true)
 > Imagen - Confirguracion Basica hosts.
 
 
 #### 3.1.3 Configuración Servidores
 
-Para aquellos dispositivos que  se les fue asignada de manera manual la información de direccionamiento, se hizo uso de la tabla de subneteo para asignarle la información de cada uno de los dispositivos. Esto entrando al el apartado de "Config" y poniendo de manera manual la información teniendo en cuenta la tabla de subneteo en todo momento.
+La tabla de subneteo se utilizó para asignar la información de direccionamiento a los dispositivos que se asignaron manualmente. Esto se logra ingresando al apartado "Config" y agregando manualmente la información teniendo en cuenta la tabla de subneteo.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Basica%20Servidro%20DNS.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DNS.png?raw=true)
 > Imagen - Confirguracion Basica servidores
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Basica%20Servidro%20DHCP.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Server%20DHCP.png?raw=true)
 > Imagen - Confirguracion Basica servidores
 
 
-Con el fin de verificar la información puesta por DHCP se encontrara asignada de manera correcta, se verificó meticulosamente que se hubieran configurado la IP, máscara de subred, puerta de enlace de los dispositivos configurados de esta manera.
+Con el fin de verificar la información puesta por DHCP se encontrara asignada de manera correcta, se verificó meticulosamente que se hubieran configurado la IP y puerta de enlace de los dispositivos configurados de esta manera.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Basica%20Servidro%20DHCP%202.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DHCP.png?raw=true)
 > Imagen -  Asignacion IP mascara de subred y puerta de enlace.
 
 #### 3.1.4 Configuración básica multilayer Switch
 
-Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se investigó la forma de utilizarlo y configurarlo. Este Switch es especial, ya que permite, o mejor dicho, se puede comportar como un router y un switch a la vez. Su configuración básica consiste en configurarlo igual que un switch normal. Es decir, configurando su información de direccionamiento, al igual, que en el command line agregar su nombre, contraseña, vty, entre otra información.
+Se investigó la forma de usar y configurar este dispositivo nunca antes utilizado para configurarlo. Este enrutador es único porque puede funcionar como un enrutador y un enrutador a la vez. Configurarlo como un interruptor normal es su configuración básica. Es decir, configurar su información de direccionamiento de la misma manera que agregar su nombre, contraseña, vty y otras características en la línea de comandos.
 
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/3ba957153818e3dfc363739cf866f485f735ebe0/Config%20Basica%20MultiSW.png)
 > Imagen - Configuracion Basica MultilayerSwitch
 
@@ -126,34 +127,36 @@ Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se
 
 #### 3.2.1 Configuración Avanzada Servidores DHCP
 
-Lograda la configuración básica de los servidores DHCP, se debe de proceder a activar los servicios DHCP en la puerta de enlace respectiva de cada una de las Intranets. Este proceso se hace a través del apartado de services, donde, a su vez, se deberán de añadir las Vlans respectivas de cada una de las redes. Siendo en "Intranet BOG" 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) y en "Intranet MAD" otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada una de ellas debía de tener: puerta de enlace, DNS server, primera IP, mascará de sub red y número de usuarios.
+Después de completar las configuraciones básicas de los servidores DHCP, se debe activar los servicios DHCP en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada uno de ellos debería incluir una puerta de enlace, un servidor DNS, la primera IP, una mascará de subred y un número de usuarios.
 
-
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20servidor%20DHCP.png)
 > Imagen - Creacion y asignacion de Vlans Servidores
 
 #### 3.2.2 Configuración Avanzada Lan servidores
 
-Una vez se halla acabado la configuración básica de ambos servidores, se debe de activar los servicios de HTTP en el servidor Web. Accediendo al apartado de servicios del mismo y activando dichos servicios, pero también, desactivando los servicios de HTTPS. Hecho esta activación se podrá proceder a añadir los archivos necesarios para la observación y utilización de la página WEB creada (HTML, CSS e imágenes utilizadas).
+Después de completar las configuraciones básicas de los dos servidores, es necesario habilitar los servicios HTTP en el servidor web. accediendo a su sección de servicios y activando y desactivando los servicios de HTTPS. Después de activar esta función, se pueden agregar los archivos necesarios para ver y usar la página web que se ha creado (HTML, CSS e imágenes utilizadas).
 
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20Servidor%20WEB.png)
 > Imagen - Configuracion Avanzada servidor WEB
 
-De manera similar, finalizada dicha configuración, se puede dar paso a la configuración en el servidor de DNS. Consistiendo en ingresar a servicios y entrar o seleccionar a la opción DNS. Donde se le dará un nombre al dominio, en este caso msj.org las cuales son las iniciales del grupo de trabajo y se le asignara o más bien se le dará la IP del servidor Web.
+Después de completar esta configuración, se puede proceder a configurar el servidor de DNS. Ingresar a servicios y seleccionar la opción DNS. El nombre del dominio, en este caso msj.org, que son las iniciales del grupo de trabajo, y la IP del servidor web.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20servidor%20DNS.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Avanzada%20DNS.png?raw=true)
 > Imagen - Configuracion Avanzada servidor DNS
+
 
 #### 3.2.3 Configuración Avanzada Multilayer Switch
 
 Para completar la configuración del Multilayer Switch, se deben de realizar diferentes pasos. El primero es creando las Vlans directamente en él. Esto se logra por medio de la comand line y los siguientes comandos: Config terminal, todos los nombres de la vlan e.j Vlan 40, luego de ser agregados toca agregar su información de direccionamiento por medio de int "nombre de la Vlan", Ip add "Ip que se desea asignar a la Vlan" y así para cada una de las vlans. Una vez acabado este proceso se deberá de asignar los puertos troncales, es decir, los puertos Gigabit. Esto se logra por medio de los siguientes comandos: int range gig1/0/1-3(utilizando este comando se pueden configurar los 3 puertos a la vez), luego por medio del comando "switchport trunk encapsulation dotlq, al igual que activar el modo de switch con sw mode trunk. Además de esta configuración se le debe de activar el Ip routing por medio del comando "Ip routing", al igual, que activar la interfaz conectada al router para que este sea el encargado de enrutar los paquetes.
 
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/13980b916a6c7244dcd9a52e38f02a7123a7a353/Config%20Avanzada%20MultiSW.png)
 > Imagen - Configuracion Avanzada servidor DNS
 
 #### 3.2.4 Configuración Avanzada IP Phones
 
-Una herramienta sumamente relevante dentro de una red empresarial son los Telefonos-IP, los cuales economisan costos mediante el uso de la red para llamadas de voz entre usuarios de la red. Para esto se realizo una configuracion avanzada que incluyo no solo la conexion de IP-Phone sino preparar todo el entorno, incluyendo switches, routers y servicios DHCP, para la utilizacion de esta herramienta. El primer paso consiste en la adecuacion de las interfaces de los switches a las que van conectadas los telefonos, mas especificamente se ejecuto el comando "switchport voice vlan40" dentro de las interfaces fa0/21-24. La configuracion en los routers representa un proceso considerablemente mas complejo. Este, comienza con la configuracion del servicio de telefonia utilizando "#Telephony-service" para seguidamente asignar el numero maximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
+Los teléfonos-IP son una herramienta muy útil en una red empresarial porque permiten las llamadas de voz entre usuarios de la red y reducen los costos. Para lograr esto, se llevó a cabo una configuración compleja que incluyó no solo la conexión IP-Phone, sino también la preparación de todo el entorno, incluidos interruptores, routers y servicios DHCP, para permitir el uso de esta herramienta. El primer paso es ajustar las interfaces de los interruptores a los teléfonos, en particular ejecutando el comando "switchport voice vlan40" en las interfaces fa0/21-24. La configuración de los routers es un proceso mucho más complicado. Comienza configurando el servicio de telefonía utilizando "#Telephony-service", luego asignar el número máximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
 
 Es importante recalcar que se debio configurar el servicio DHCP para asignar rutas variables a los dispotivos de la VLAN 40 (VOIP) dentro de los routers donde se realizo la configuracion explicada en el parrafo inmediatamente anterior, esto debido a distintos problemas en la asignacion del numero de linea. Esta dificultad se ve expresa en el numeral 4.
 
@@ -163,15 +166,15 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 ##### 3.2.5.1 Configuración Protocolo OSPF
 
-Para este laboratorio fue pertinente configurar un protocolo, el cual fuera capaz de calcular la ruta más corta y eficiente. Esto se debe a que en la topología dada existen varios caminos para llegar al destino o dispositivo deseado. Por lo que, el grupo de trabajo, con el fin de optimizar y mejorar la eficiencia del laboratorio, utilizó el protocolo OSPF; siendo este "Open shortest path firts". Se seleccionó este protocolo por su eficiencia, su estabilidad, ya que es utilizado en redes de gran escala, su rápido funcionamiento y/o convergencia y no menos importante su capacidad de adaptabilidad a cambios en la topología.
+Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología.
 
 Este protocolo se configuró en los routers, servidores y en el multilayer Switch. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF 1 donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera ana topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección Ip de uno de los dispositivos(imaginemos que se está configurando el router1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (basicamente la negacion de la mascara) y para acabar el comando se debe de agregar "area 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados.
 
 ##### 3.2.5.2 Configuración Protocolo NAT
 
-Otro protocolo que se volvió pertinente utilizar en el laboratorio, fue uno que permitiera la traducción de la información de direccionamiento de privada a pública. Esto dado que en las intranets dicha información es privada, sin embargo, si se desea ingresar a un servidor, o página web, es completamente necesario tener o ingresar con una dirección pública. Si no, no se podrá acceder a dichas páginas o dispositivos que se desean alcanzar. El protocolo que se utilizó fue el NAT, no obstante, se utilizó uno Dinámico, en especial uno conocido como PAT. Se seleccionó este protocolo dado que en el documento brindado por el docente, todos los espacios de red brindados, en especial los de las Intranets, eran espacios privados, no se dieron espacios públicos. A su vez, no sé específico cuál protocolo utilizar para esta traducción, por lo cual, en la investigación del equipo, el protocolo que más se adaptaba a nuestra problemática fue el PAT.
+La traducción de la información de direccionamiento de privada a pública fue otro protocolo que se volvió útil en el laboratorio. Esto se debe a que las intranets guardan datos privados, pero si se desea acceder an un servidor o página web, se requiere una dirección pública. Si no lo hace, no podrá acceder a las páginas o dispositivos deseados. Sin embargo, se empleó un protocolo dinámico, particularmente PAT, en lugar del NAT. Se optó por este protocolo porque en el documento del maestro, todos los espacios de red, especialmente los de la intranet, eran privados y no se ofrecían espacios públicos. A su vez, no sé específico cuál protocolo utilizar para esta traducción, por lo cual, en la investigación del equipo, el protocolo que más se adaptaba a nuestra problemática fue el PAT.
 
-Para configurar PAT se debe de acceder al dispositivo que se desea configurar, en el apartado de command line y utilizar los siguientes comandos. Cabe aclarar que el grupo de trabajo con solo una IPV4 adress con el fin que múltiples Hosts usen solo una sola IP pública. Ahora bien, los pasos para lograr esto son: el comando "ip nat inside source list 1 interface "puerto por el cual llegara la información de los hosts" overload". Luego de este comando se deberá de dar acceso a la red de la cual llegaran los hosts, e.j todos los hosts de guest se encuentran en la vlan guest, por lo cual se le deberá de dar acceso a esta vlan, con el fin de que todos los hosts de esta red sean traducidos al llagar al dispositivo que se está configurando. Esto con el comando "acces-list 1 permit "ip de la red" y la máscara de subred volteada o la WiLD CARD. El proceso se finaliza con: "interface "puerto de entrada" (e.j serial)", "ip nat inside" e "interface "puerto de salida" (e.j serial)", "ip nat outside". Una vez acabado, se deberá de realizar el mismo proceso para todas aquellas redes que desea que la información de sus hosts sea traducida.
+Para configurar PAT, primero se debe acceder al dispositivo deseado en la línea de comandos y ejecutar los siguientes comandos. Es importante aclarar que el grupo de trabajo tiene solo una dirección IP4 para que varios host puedan usar solo una IP pública. Los pasos para lograr esto son los siguientes: el comando "ip nat inside source list 1 interface" "puerto por el cual llegara la información de los hosts" sobrecarga. Después de ejecutar este comando, debe tener acceso a la red a la que llegarán los hosts, ya que todos los hosts del invitado están en la vlan del invitado, por lo que debe tener acceso an esta vlan para que todos los hosts de esta red sean traducidos al llegar al dispositivo que se está configurando. Esto se puede lograr utilizando el comando "acces-list 1 permite "ip de la red" y la máscara de subred volteada o la tarjeta WiLD. El proceso se completa con la inclusión de la "interface "puerto de entrada" (e.j serial), la "interface "puerto de salida" (e.j serial) y la "ip nat inside". Una vez acabado, se deberá de realizar el mismo proceso para todas aquellas redes que desea que la información de sus hosts sea traducida.
 
 ##### 3.2.5.3 Configuración Protocolo Tunneling
 
@@ -187,10 +190,10 @@ Para configurar Tunneling es nesesario identificar dos routers los cuales llamar
 Para poder comprobar la correcta configuración de los routers y switches se utilizó la funcionalidad de Command line Interface. Donde utilizando el comando "show running-config" se puede observar la configuración del mismo y comparar con la tabla de subneteo su correcto funcionamiento.
 
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20SW3.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Switch.png?raw=true)
 > Imagen - Verificación SW
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20Router%20BOG.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Router.png?raw=true)
 > Imagen - Verificacion Router
 
 #### 3.3.2 Verificación DHCP
@@ -198,7 +201,7 @@ Para poder comprobar la correcta configuración de los routers y switches se uti
 Para comprobar el protocolo DHCP, se tuvo que revisar de manera detallada todos los dispositivos, los cuales obtuvieron su información de red por medio del mismo. Buscando que la información proporcionada por el mismo fuera correcta y coherente con lo que se buscaba en la topología de red. Buscando y comprobando sus IP's, que pertenecieran a las vlans correspondientes, la puerta de enlace fuera la indicada, al igual, que información crucial como la máscara de red y más información.
 
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Verificacion%20DHCP%20PC4.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20DHCP.png?raw=true)
 > Imagen - Verificación DHCP
 
 #### 3.3.3 Verificación asignación Vlans
@@ -206,9 +209,10 @@ Para comprobar el protocolo DHCP, se tuvo que revisar de manera detallada todos 
 Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCP, dado que, es este el que brinda la información de dichas Vlans al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
 
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/8ede39ad1dd9d646654fc09a26efcda15a330af7/Verificacion%20VLans%20Sw7.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Vlans%20SW.png?raw=true)
 > Imagen - Verificación Vlans SW
 
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20servidor%20DHCP.png)
 > Imagen - Verificación Vlans Servidor DHCP
 
@@ -218,12 +222,13 @@ Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario
 
 Si se quiere verificar la conectividad de las Vlans es necesario utilizar el comando "ping" dado que este nos permite de manera rápida y concisa revisar si existe la comunicación en las Vlans. En primer lugar, se revisa si dicha comunicación se puede lograr entre dispositivos de la misma Vlan.
 
-
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/8ede39ad1dd9d646654fc09a26efcda15a330af7/Verificacion%20misma%20Vlan%20PC1-PC3.png)
 > Imagen - Verificación misma Vlan
 
 Por otro lado, se utilizó el mismo proceso para comprobar la conexión entre dos dispositivos pertenecientes a otra Vlan. Confirmando así la correcta comunicación y configuración de las mismas.
 
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/8ede39ad1dd9d646654fc09a26efcda15a330af7/Verificacion%20diferente%20Vlan%20PC5-PC6.png)
 > Imagen - Verificación diferente Vlan
 
@@ -253,18 +258,19 @@ Para verificar la correcta configuración del MultiSW se debe de revisar meticul
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4ade0d2b87943942a87014f29d2cd249571feef/Verificacion%20MultiSW%202.png)
 > Imagen - Verificación Multilayer Switch Vlans
 
+
 #### 3.3.8 Verificación Protocolos
 
 ##### 3.3.8.1 Verificación OSPF
 
 Para verificar que se configuró de manera correcta el protocolo se deberá utilizar el command line y por medio del comando "show running-config" y revisar la correcta asignación de las redes.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/1b8e236a435f440060937b7e79e31413f2a2a23e/Verificacion%20OSPF.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF.png?raw=true)
 > Imagen - Verificación OSPF
-
 
 Para verificar que se configuró de manera correcta el protocolo se usa el comando "ping" desde una PC de ESP al servidor web y revisar la correcta ejecución del comando.
 
+CAMBIAR...
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/5e492f0de1dfebce2483967333c4ffb7c83a99a8/Verificacion%20OSPF%20PING.png)
 > Imagen - Verificación OSPF Ping
 
@@ -285,7 +291,12 @@ Para verificar que se configuró de manera correcta el protocolo se deberá cone
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4182c26453dddc9653de60fb2e75e1fc4023232/Verificacion%20AC%20BOG.png)
 > Imagen - Verificación ACCess List BOG PC 3-4
 
+##### 3.3.8.4 Verificación Tunneling
 
+Para verificar que se configuró de manera correcta el protocolo de tunneling se debera enviar paquetes mediante el PDU y verificar que dichos mensajes se siendo encapsulados a la hora de envio.
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Tunnel%20PDU.png?raw=true)
+> Imagen - Verificación Tunneling
 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
