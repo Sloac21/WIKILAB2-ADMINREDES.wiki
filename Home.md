@@ -294,10 +294,10 @@ Para verificar que se configuró de manera correcta el protocolo se deberá util
 
 Para verificar que se configuró de manera correcta el protocolo se deberá conectar al Web Server desde 2 PCs diferentes, una Interna y una de tipo Guest para ver que en las que no tienen acceso, se mostrara Timeout y en las que sí tienen acceso se podrá visualizar la página web.
  
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4182c26453dddc9653de60fb2e75e1fc4023232/Verificacion%20AC%20ESP.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacio%CC%81n%20ACCess%20List%20BOG%20PC%203-4.png?raw=true)
 > Imagen - Verificación Access List ESP PC 7-8
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4182c26453dddc9653de60fb2e75e1fc4023232/Verificacion%20AC%20BOG.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/%20Verificacio%CC%81n%20Access%20List%20ESP%20PC%207-8.png?raw=true)
 > Imagen - Verificación ACCess List BOG PC 3-4
 
 ##### 3.3.8.4 Verificación Tunneling
