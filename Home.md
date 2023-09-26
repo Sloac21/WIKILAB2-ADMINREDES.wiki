@@ -81,8 +81,8 @@ Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acc
 
 Para comenzar con la configuración básica de los dispositivos de la topología, el primer paso es configurar la información de direccionamiento de los switches, routers, servidores, multilayer switch y hosts a partir de la tabla de direccionamiento obtenida al realizar el subneteo (ver 2.3). Esta Configuración básica involucró asignar direcciones IP, máscaras de subred y puertos de enlace a los dispositivos. Como se indicó previamente, algunos dispositivos reciben esta información automáticamente a través del protocolo DHCP, mientras que otros requieren una configuración manual.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Router%20BOG.png)
-> Imagen - Confirguracion Basica.
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/CONFIGURACION%20BASICA.png?raw=true)
+> Imagen - Configuracion Basica.
 
 #### 3.1.1 Configuración básica switches y routers
 
@@ -117,8 +117,7 @@ Con el fin de verificar la información puesta por DHCP se encontrara asignada d
 
 Se investigó la forma de usar y configurar este dispositivo nunca antes utilizado para configurarlo. Este enrutador es único porque puede funcionar como un enrutador y un enrutador a la vez. Configurarlo como un interruptor normal es su configuración básica. Es decir, configurar su información de direccionamiento de la misma manera que agregar su nombre, contraseña, vty y otras características en la línea de comandos.
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/3ba957153818e3dfc363739cf866f485f735ebe0/Config%20Basica%20MultiSW.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Conf%20MLS.png?raw=true)
 > Imagen - Configuracion Basica MultilayerSwitch
 
 
@@ -129,8 +128,7 @@ CAMBIAR...
 
 Después de completar las configuraciones básicas de los servidores DHCP, se debe activar los servicios DHCP en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada uno de ellos debería incluir una puerta de enlace, un servidor DNS, la primera IP, una mascará de subred y un número de usuarios.
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20servidor%20DHCP.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Creacion y asignacion de Vlans Servidores
 
 #### 3.2.2 Configuración Avanzada Lan servidores
@@ -212,8 +210,7 @@ Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Vlans%20SW.png?raw=true)
 > Imagen - Verificación Vlans SW
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20servidor%20DHCP.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Verificación Vlans Servidor DHCP
 
 
@@ -268,6 +265,9 @@ Para verificar que se configuró de manera correcta el protocolo se deberá util
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF.png?raw=true)
 > Imagen - Verificación OSPF
 
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/EIGRP%20OSPF%20v6.png?raw=true)
+> Imagen - Verificación OSPF y EIGRP
+
 Para verificar que se configuró de manera correcta el protocolo se usa el comando "ping" desde una PC de ESP al servidor web y revisar la correcta ejecución del comando.
 
 CAMBIAR...
@@ -297,6 +297,12 @@ Para verificar que se configuró de manera correcta el protocolo de tunneling se
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Tunnel%20PDU.png?raw=true)
 > Imagen - Verificación Tunneling
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Verif.png?raw=true)
+> Imagen - Verificación Tunneling CLI
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Tunnel%20Otro%20lado.png?raw=true)
+> Imagen - Verificación Tunneling CLI Otro Lado
 
 ***
 ## 4. RESULTADOS Y ANÁLISIS
