@@ -196,22 +196,28 @@ Para poder comprobar la correcta configuración de los routers y switches se uti
 
 #### 3.3.2 Verificación DHCP
 
-Para comprobar el protocolo DHCP, se tuvo que revisar de manera detallada todos los dispositivos, los cuales obtuvieron su información de red por medio del mismo. Buscando que la información proporcionada por el mismo fuera correcta y coherente con lo que se buscaba en la topología de red. Buscando y comprobando sus IP's, que pertenecieran a las vlans correspondientes, la puerta de enlace fuera la indicada, al igual, que información crucial como la máscara de red y más información.
+Para comprobar el protocolo DHCPv6, se tuvo que revisar de manera detallada todos los dispositivos, los cuales obtuvieron su información de red por medio del mismo. Buscando que la información proporcionada por el mismo fuera correcta y coherente con lo que se buscaba en la topología de red. Buscando y comprobando sus IP's, que pertenecieran a las vlans correspondientes, la puerta de enlace fuera la indicada, al igual, que información crucial como la máscara de red y más información.
+
+Como se puede ver en la segunda imagen, se pueden ver las configuraciones en los vlans con el DCHPv6, se ve como "ipv6 dhcp server guest" en la vlan .10 y asi sucesivamente en las demas vlans que tiene su respectivo pool de dhcp.
 
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20DHCP.png?raw=true)
 > Imagen - Verificación DHCP
 
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Router.png?raw=true)
+> Imagen - Verificacion DHCP CLI
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
+> Imagen - Verificación Vlans Servidor DHCP
+
 #### 3.3.3 Verificación asignación Vlans
 
-Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCP, dado que, es este el que brinda la información de dichas Vlans al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
+Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCPv6, dado que, es este el que brinda la información de dichas Vlans al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
 
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Vlans%20SW.png?raw=true)
 > Imagen - Verificación Vlans SW
 
-![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
-> Imagen - Verificación Vlans Servidor DHCP
 
 
 
@@ -270,9 +276,12 @@ Para verificar que se configuró de manera correcta el protocolo se deberá util
 
 Para verificar que se configuró de manera correcta el protocolo se usa el comando "ping" desde una PC de ESP al servidor web y revisar la correcta ejecución del comando.
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/5e492f0de1dfebce2483967333c4ffb7c83a99a8/Verificacion%20OSPF%20PING.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF%20Ping.png?raw=true)
 > Imagen - Verificación OSPF Ping
+
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/OSPF%20v4%20Iterno.png?raw=true)
+> Imagen - Verificación OSPF Interno
+
 
 ##### 3.3.8.2 Verificación NAT
 
