@@ -79,7 +79,7 @@ Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acc
 
 ### 3.1 Configuración Básica
 
-Para comenzar con la configuración básica de los dispositivos de la topología, el primer paso es configurar la información de direccionamiento de los switches, routers, servidores, multilayer switch y hosts a partir de la tabla de direccionamiento obtenida al realizar el subneteo (ver 2.3). Esta Configuración básica involucró asignar direcciones IP, máscaras de subred y puertos de enlace a los dispositivos. Como se indicó previamente, algunos dispositivos reciben esta información automáticamente a través del protocolo DHCP, mientras que otros requieren una configuración manual.
+Para comenzar con la configuración básica de los dispositivos de la topología, el primer paso es configurar la información de direccionamiento de los switches, routers, servidores, multilayer switch y hosts a partir de la tabla de direccionamiento obtenida al realizar el subneteo. Esta Configuración básica involucró asignar direcciones IP, máscaras de subred y puertos de enlace a los dispositivos. Como se indicó previamente, algunos dispositivos reciben esta información automáticamente a través del protocolo DHCP, mientras que otros requieren una configuración manual.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/CONFIGURACION%20BASICA.png?raw=true)
 > Imagen - Configuracion Basica.
@@ -91,7 +91,7 @@ Para llevar a cabo la configuración inicial de los switches, se accedió al apa
 
 #### 3.1.2 Configuración Hosts
 
-Se implementó el protocolo DHCP en los servidores de ambas intranets (BOG Y MAD), lo que facilita la configuración de hosts de manera casi instantánea. Por un lado, la configuración de los PC es sencilla, ya que solo se debe seleccionar la opción DHCP en "Config", lo que permite al servidor realizar su trabajo y asignarle la información de direccionamiento de manera automática e instantánea. En las impresoras, el procedimiento es muy similar al de los PC, pero en este caso se debe acceder al menú "Interface" y seleccionar la opción DHCP. para teléfonos...
+Se implementó el protocolo DHCPv6 en los servidores de ambas intranets (BOG Y MAD), lo que facilita la configuración de hosts de manera casi instantánea. Por un lado, la configuración de los PC es sencilla, ya que solo se debe seleccionar la opción DHCP en "Config", lo que permite al servidor realizar su trabajo y asignarle la información de direccionamiento de manera automática e instantánea. En las impresoras, el procedimiento es muy similar al de los PC, pero en este caso se debe acceder al menú "Interface" y seleccionar la opción DHCPv6. para teléfonos...
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Hosts.png?raw=true)
 > Imagen - Confirguracion Basica hosts.
@@ -108,14 +108,14 @@ La tabla de subneteo se utilizó para asignar la información de direccionamient
 > Imagen - Confirguracion Basica servidores
 
 
-Con el fin de verificar la información puesta por DHCP se encontrara asignada de manera correcta, se verificó meticulosamente que se hubieran configurado la IP y puerta de enlace de los dispositivos configurados de esta manera.
+Con el fin de verificar la información puesta por DHCPv6 se encontrara asignada de manera correcta, se verificó meticulosamente que se hubieran configurado la IP y puerta de enlace de los dispositivos configurados de esta manera.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DHCP.png?raw=true)
 > Imagen -  Asignacion IP mascara de subred y puerta de enlace.
 
 #### 3.1.4 Configuración básica multilayer Switch
 
-Se investigó la forma de usar y configurar este dispositivo nunca antes utilizado para configurarlo. Este enrutador es único porque puede funcionar como un enrutador y un enrutador a la vez. Configurarlo como un interruptor normal es su configuración básica. Es decir, configurar su información de direccionamiento de la misma manera que agregar su nombre, contraseña, vty y otras características en la línea de comandos.
+Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se investigó la forma de utilizarlo y configurarlo. Este Switch es especial, ya que permite, o mejor dicho, se puede comportar como un router y un switch a la vez. Su configuración básica consiste en configurarlo igual que un switch normal. Es decir, configurando su información de direccionamiento, al igual, que en el command line agregar su nombre, contraseña, vty, entre otra información.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Conf%20MLS.png?raw=true)
 > Imagen - Configuracion Basica MultilayerSwitch
@@ -126,7 +126,7 @@ Se investigó la forma de usar y configurar este dispositivo nunca antes utiliza
 
 #### 3.2.1 Configuración Avanzada Servidores DHCP
 
-Después de completar las configuraciones básicas de los servidores DHCP, se debe activar los servicios DHCP en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada uno de ellos debería incluir una puerta de enlace, un servidor DNS, la primera IP, una mascará de subred y un número de usuarios.
+Después de completar las configuraciones básicas de los servidores DHCPv6, se debe activar los servicios DHCPv6 en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada uno de ellos debería incluir una puerta de enlace, un servidor DNS, la primera IP, una mascará de subred y un número de usuarios.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Creacion y asignacion de Vlans Servidores
@@ -154,7 +154,7 @@ CAMBIAR...
 
 #### 3.2.4 Configuración Avanzada IP Phones
 
-Los teléfonos-IP son una herramienta muy útil en una red empresarial porque permiten las llamadas de voz entre usuarios de la red y reducen los costos. Para lograr esto, se llevó a cabo una configuración compleja que incluyó no solo la conexión IP-Phone, sino también la preparación de todo el entorno, incluidos interruptores, routers y servicios DHCP, para permitir el uso de esta herramienta. El primer paso es ajustar las interfaces de los interruptores a los teléfonos, en particular ejecutando el comando "switchport voice vlan40" en las interfaces fa0/21-24. La configuración de los routers es un proceso mucho más complicado. Comienza configurando el servicio de telefonía utilizando "#Telephony-service", luego asignar el número máximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
+Los teléfonos-IP son una herramienta muy útil en una red empresarial porque permiten las llamadas de voz entre usuarios de la red y reducen los costos. Para lograr esto, se llevó a cabo una configuración compleja que incluyó no solo la conexión IP-Phone, sino también la preparación de todo el entorno, incluidos interruptores, routers y servicios DHCPv6, para permitir el uso de esta herramienta. El primer paso es ajustar las interfaces de los interruptores a los teléfonos, en particular ejecutando el comando "switchport voice vlan40" en las interfaces fa0/21-24. La configuración de los routers es un proceso mucho más complicado. Comienza configurando el servicio de telefonía utilizando "#Telephony-service", luego asignar el número máximo de directorios y de telefonos que se van a soportar. Finalmente, se asigna alguna informacion basica de direccionamiento ademas del numero de linea que utilizara cada uno de los dispositivos.
 
 Es importante recalcar que se debio configurar el servicio DHCP para asignar rutas variables a los dispotivos de la VLAN 40 (VOIP) dentro de los routers donde se realizo la configuracion explicada en el parrafo inmediatamente anterior, esto debido a distintos problemas en la asignacion del numero de linea. Esta dificultad se ve expresa en el numeral 4.
 
