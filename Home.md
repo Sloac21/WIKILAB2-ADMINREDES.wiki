@@ -446,17 +446,17 @@ La respuesta llega al PC1 y se le da acceso al HTML.
 
 ### 4.3.2 Flujo bidireccional PC6-Pagina WEB
 
-Al ser activada la herramienta de simulación e intentando ingresar al dominio se deberá de poner play puediendo observar gráficamente como el paquete de información se mueve a través de la topología, es en este momento donde se puede analizar el flujo bidireccional de los datos.
+Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc6 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC6 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
 
 Se crea un query en el Pc6 para acceder al servidor DNS.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%201.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Request%20Pc5-Web%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 El query a través del Sw6 llega al multilayer switch para salir de la intranet.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%202.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Salida%20PC6%20de%20Intranet%20MAD%20-%20Router%20R2_ESP.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 El query sale de la intranet y llega al Router2_ESP el cual cambiara la Ip del PC6 de privada a pública y le dará paso al internet.
@@ -466,28 +466,22 @@ El query sale de la intranet y llega al Router2_ESP el cual cambiara la Ip del P
 
 El query se desplaza por el internet llegando al Router_Bogota que le dará paso a la red "LAN Servidores".
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%204.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/PC6%20Request%20-%20wan%20Internet.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 El query llega al servidor DNS para acceder al dominio y manda una respuesta.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%205.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/PC6%20Request%20-%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 La respuesta se devuelve por el mismo camino, el cual tomo el query para llegar al servidor.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%206.png)
-> Imagen- flujo bidireccional pc6-pagina web
-
-La respuesta del servidor llega al Pc6.
-
-
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%207.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/DNS%20response%20Pc6%20request.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 La respuesta llega al PC y se le da acceso al HTML.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%208.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC6%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 ***
