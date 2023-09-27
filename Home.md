@@ -182,6 +182,7 @@ Como se configura este protocolo. La configuraci√≥n es supersencilla, se debe s√
 
 
 Ejemplo configuracion
+
 Router eigrp 1
 network 192.168.1.0 0.0.0.255
 
