@@ -459,9 +459,12 @@ El query a través del Sw6 llega al multilayer switch para salir de la intranet.
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Salida%20PC6%20de%20Intranet%20MAD%20-%20Router%20R2_ESP.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
-El query sale de la intranet y llega al Router2_ESP el cual cambiara la Ip del PC6 de privada a pública y le dará paso al internet.
+El query sale de la intranet y llega al Router2_ESP el cual mandara la informacion al router ISP_ESP donde esta el tunnel que cambiara si informacion IPV6 a IPv4 para darle paso por la WAN INTERNET.
 
 ![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc6-Pagina%20web%203.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/cc2910994231a902c93bbf00fcbb59c318d41fad/Tunnel%20Pc6%20request.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 El query se desplaza por el internet llegando al Router_Bogota que le dará paso a la red "LAN Servidores".
