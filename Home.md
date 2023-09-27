@@ -170,6 +170,7 @@ Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direc
 Ejemplo configuración
 
 Ipv6 router ospf 10
+
 Router-id 1.1.1.1
 
 ##### 3.2.5.2 Configuración Protocolo EIGRP
@@ -184,6 +185,7 @@ Como se configura este protocolo. La configuración es supersencilla, se debe s�
 Ejemplo configuracion
 
 Router eigrp 1
+
 network 192.168.1.0 0.0.0.255
 
 
@@ -196,9 +198,13 @@ Para configurar Tunneling es nesesario identificar dos routers los cuales llamar
 Ejemplo configuracion
 
 Interface Tunnel 0
+
 Mtu 1416
+
 Ipv6 address 2001:1200:C1:3::1/64
+
 Tunnel source Serial 10/0/0
+
 Tunnel destination 191.90.1.13
 
 
