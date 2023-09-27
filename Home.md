@@ -205,9 +205,17 @@ Mtu 1416
 
 Ipv6 address 2001:1200:C1:3::1/64
 
+Ipv6 osfp 10 area 0
+
 Tunnel source Serial 10/0/0
 
 Tunnel destination 191.90.1.13
+
+tunnel mode Ipv6ip
+
+ruta estatica distrubuya todo lo que le llegue por el tunnel..........
+
+Ipv6 route 2001:1200:D1:
 
 
 
