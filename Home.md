@@ -397,51 +397,51 @@ Además, se utiliza NAT, especialmente PAT, para traducir direcciones privadas a
 
 ### 4.3 Compare el flujo bidireccional de datos generado al acceder al Servido Web por el puerto 80 y 443 desde los PC1 y PC6 utilizando un navegador Web. Justifique su análisis utilizando capturas con el simulador y los filtros de paquetes de Cisco Packet Tracer.
 
-Para comprobar el flujo bidireccional de datos al acceder a la pagina web de ambos Pc's es necesario utilizar la herramienta de simulación. Para que esta funcione se debe de comprobar la comunicación de cada uno de los Pc's con el servidor DNS. Una vez comprobado que si existe una comunicación entre ambas, se debera de acceder al apartado de "Web browser" y intentar acceder al dominio creado (msj.net).
+
+Con el fin se comprobar el flujo bidireccional de datos cuando el Pc1 y PC6 acceden a la pagina web, es nesesario utilizar la herramienta de simulacion de cisco packet tracer. La cual nos permite ver graficamente y detalladamente el mocimiento bidireccional que se mueve a traves de la topologia para accedes al servidor DNS. Para dar comienzo a la simulacion se deve de activar e ingresar a a uno de los PC's, ingresar al apartado de WEB BROWSER y se haga el request para acceder al dominio creado (https://msj.net).
 
 ### 4.3.1 Flujo bidireccional PC1-Pagina WEB
 
+Una vez activada la herramienta de simulacion, se tiene que activar la simulacion y se podra observar graficamente como el request generado por el Pc1 se mueve a traves de la topologia hasta llegar al servidor DNS y se devuelve hasta el PC1 nuevamente. Esto nos permite observar y analisar el flujo de datos.
 
-Al ser activada la herramienta de simulación e intentando ingresar al dominio se deberá de poner play pudiendo observar gráficamente como el paquete de información se mueve a través de la topología, es en este momento donde se puede analizar el flujo bidireccional de los datos.
+En primer lugar, se puede observar como el PC1 crea un DNS query con destino el servidor DNS.
 
-En primer lugar, se puede observar como el PC1 crea un DNS query y será enviado a servidor DNS.
-
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/FLujo%20bidireccional%20Pc1%201.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Request%20Pc1-Web%20Server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 Este usa su default gateway(en este caso SW2) para mandar el query y dar comienzo al flujo de datos.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%202.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Pc1%20Router%20Bog-Sw2%20Red%20Web.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 El query se mueve a través de los Sw para poder llegar al Sw que le dará la salida de la red Intranet a la cual pertenece.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%203.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Salida%20PC1%20de%20Intranet%20Bog.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 El query sale de la topología y llega al Router_BOG donde se lee su información donde se saca su destino, el cual en este caso es el Sw de la "LAN de Servidores".
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%204.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Pc1%20Router%20Bog-Sw2%20Red%20Web.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 El query llega al Sw que controla los servidores y lo manda al servidor DNS.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%205.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC1%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 El query llega al servidor DNS para acceder al dominio y manda una respuesta.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%206.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Llegada%20PC1%20request%20al%20DNS%20Server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 La respuesta se devuelve por el mismo camino, el cual tomo el query para llegar al servidor.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%207.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/DNS%20response%20PC1%20request%20.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 La respuesta llega al PC1 y se le da acceso al HTML.
 
-![Imagen](https://github.com/Sloac21/WikiLab1/blob/1092386c8b720ca04b933276376925461c65c0ad/Flujo%20bidireccional%20Pc1-Pagina%20web%208.png)
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/Coneccion%20Pc1%20web%20server.png)
 > Imagen- flujo bidireccional pc1-pagina web
 
 ### 4.3.2 Flujo bidireccional PC6-Pagina WEB
