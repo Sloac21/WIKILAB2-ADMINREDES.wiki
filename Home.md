@@ -264,7 +264,7 @@ Como se puede ver en la segunda imagen, se pueden ver las configuraciones en los
 
 #### 3.3.3 Verificación asignación Vlans
 
-Al buscar comprobar la correcta asignación de las direcciones es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCPv6, dado que, es este el que brinda la información de dichas Vlans al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
+Al buscar comprobar la correcta asignación de las vlans es totalmente necesario utilizar el comando "show vlans brief" en los switches dado que al utilizarlo podemos ver todas las vlans utilizadas/ asignadas a cada uno de ellos y como fueron aprendidas. A su vez, se debe de comprobar con la tabla de direccionamiento los puertos que debía de ser utilizados por cada una de ellas. También, es prudente comprobar la información de direccionamiento ubicada en el servidor DHCPv6, dado que, es este el que brinda la información al resto de dispositivos. Por lo que si esta información está mal desde este instante, el resto de dispositivos tendrá información errónea.
 
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Vlans%20SW.png?raw=true)
@@ -305,21 +305,21 @@ Con el fin de verificar que todos los hosts pueden acceder a la página WEB se d
 
 Para verificar la correcta configuración del MultiSW se debe de revisar meticulosamente las vlans asignadas y los puertos troncales. Con esto se puede verificar que está realizando su trabajo de manera correcta y no dando información errónea.
 
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4ade0d2b87943942a87014f29d2cd249571feef/Verificacion%20MultiSW.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/VERIFICACION%20MLS.png?raw=true)
 > Imagen - Verificación Multilayer Switch Puertos troncales
-
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/d4ade0d2b87943942a87014f29d2cd249571feef/Verificacion%20MultiSW%202.png)
-> Imagen - Verificación Multilayer Switch Vlans
 
 
 #### 3.3.8 Verificación Protocolos
 
-##### 3.3.8.1 Verificación OSPF
+##### 3.3.8.1 Verificación OSPF, EIGRP, Redistribute
 
 Para verificar que se configuró de manera correcta el protocolo se deberá utilizar el command line y por medio del comando "show running-config" y revisar la correcta asignación de las redes.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20OSPF.png?raw=true)
 > Imagen - Verificación OSPF
+
+Se uso dos veces OSPF, uno OSPF 1 que se usa para la IPv4 mientras el OSPF 10 se uso para el IPv6. Tambien se puede ver en la imagen anterior que los 3 protocolos usados, OSPFv4, OSPFv6 y EIGRP estan usando redistribute para poder comunicar la informacion que tienen cada uno.
+
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/EIGRP%20OSPF%20v6.png?raw=true)
 > Imagen - Verificación OSPF y EIGRP
@@ -333,14 +333,7 @@ Para verificar que se configuró de manera correcta el protocolo se usa el coman
 > Imagen - Verificación OSPF Interno
 
 
-##### 3.3.8.2 Verificación NAT
-
-Para verificar que se configuró de manera correcta el protocolo se deberá utilizar el command line y por medio del comando  "show ip nat translations" para revisar las traducciones y cambios que han habido en la red
-
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/2b9c5bb18ebf0e6389af86935c7432997ab30c1a/Verificacion%20NAT.jpg)
-> Imagen - Verificación NAT
-
-##### 3.3.8.3 Verificación Access List
+##### 3.3.8.2 Verificación Access List
 
 Para verificar que se configuró de manera correcta el protocolo se deberá conectar al Web Server desde 2 PCs diferentes, una Interna y una de tipo Guest para ver que en las que no tienen acceso, se mostrara Timeout y en las que sí tienen acceso se podrá visualizar la página web.
  
@@ -350,7 +343,7 @@ Para verificar que se configuró de manera correcta el protocolo se deberá cone
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/%20Verificacio%CC%81n%20Access%20List%20ESP%20PC%207-8.png?raw=true)
 > Imagen - Verificación ACCess List BOG PC 3-4
 
-##### 3.3.8.4 Verificación Tunneling
+##### 3.3.8.3 Verificación Tunneling
 
 Para verificar que se configuró de manera correcta el protocolo de tunneling se debera enviar paquetes mediante el PDU y verificar que dichos mensajes se siendo encapsulados a la hora de envio.
 
