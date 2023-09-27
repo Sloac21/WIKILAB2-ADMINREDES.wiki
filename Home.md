@@ -151,10 +151,10 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 
 
-####3.2.5 Configuración protocolos
+#### 3.2.5 Configuración protocolos
 
 
-#####3.2.5.1 Configuración Protocolo OSPF
+##### 3.2.5.1 Configuración Protocolo OSPF
 
 Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología. Ahora bien, cabe mencionar que en la topología dada, en la WAN(internet) se encontraba configurada, por un lado, OSPF y por otro EIGRP IPv4, mientras que fuera de esta Wan se debía configurar OSPF en IPv6.
 
@@ -172,7 +172,7 @@ Ejemplo configuración
 Ipv6 router ospf 10
 Router-id 1.1.1.1
 
-#####3.2.5.2 Configuración Protocolo EIGRP
+##### 3.2.5.2 Configuración Protocolo EIGRP
 
 Para este laboratorio, en el cual se buscaba conseguir la coexistencia entre direcciones IPv4 y IPv6, se debia de configurar diferentes protocolos. En la red Wan(internet) la única que manejaba direccionamiento Ipv4 en la topología se podía observar que una parte de esta red era manejada por el protocolo OSPF mientras que la otra era manejada por el protocolo EIGRP.
 
@@ -186,7 +186,7 @@ Router eigrp 1
 network 192.168.1.0 0.0.0.255
 
 
-#####3.2.5.3 Configuración Protocolo Tunneling
+##### 3.2.5.3 Configuración Protocolo Tunneling
 
 En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexión entre la Intranet Mad con las otras redes es necesario configurar este protocolo.
 
