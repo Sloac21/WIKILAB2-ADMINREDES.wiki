@@ -151,20 +151,55 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 
 
-#### 3.2.5 Configuración protocolos
-
-##### 3.2.5.1 Configuración Protocolo OSPF
-
-Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología.
-
-Este protocolo se configuró en los routers. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF 1 donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera ana topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección Ip de uno de los dispositivos(imaginemos que se está configurando el router1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (basicamente la negacion de la mascara) y para acabar el comando se debe de agregar "area 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados. Esto fue configurado en los routers ISP_FL, ISP_BOG, ISP_ESP.
+####3.2.5 Configuración protocolos
 
 
-##### 3.2.5.2 Configuración Protocolo Tunneling
+#####3.2.5.1 Configuración Protocolo OSPF
 
-En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexion entre la Intranet Mad con las otras redes es nesesario configurar este protocolo.
+Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología. Ahora bien, cabe mencionar que en la topología dada, en la WAN(internet) se encontraba configurada, por un lado, OSPF y por otro EIGRP IPv4, mientras que fuera de esta Wan se debía configurar OSPF en IPv6.
 
-Para configurar Tunneling es nesesario identificar dos routers los cuales llamaremos fronterisos estos routers deven de sportar Dual Stack ya que seran nuestro puntos de entrada y salida del tunnel y donde ocurrira el ecampsulamiento. En la topologia, los  routes que mejor cumplen esta funcion son ISP_BOG y ISP_ESP dado que se ecuentran coenctados por un lado a las redes IPV6 y a su vez a la red Ipv4. Una vez identificado estos routers se debe de configurar el router de entrada en el cual se realizara la ecapsulacion de la red Ipv6 en Ipv4. Dicha configuracion deve de realizarce en el comand line y utilizar los siguientes comandos: interface tunnel 10, ipv6 address (dirección IPv6), tunnel source (puerto de entrada de la informacion IPv6) y tunnel destination (dirección IPv4 del punto de salida). Ahora bien, dado que se esta trabando meidante el Protocolo OSPF se debe de agregar un comando mas para que el rpotocolo utilice la nueva interfaz de tunel creada por medio del comando: Ipv6 ospf 10 area 0. Una vez acabada esta configuracion se deve de replicar la misma configuracion en el router de salida. El espacio de direccionamiento ipv6 utilizado en el router ISP_BOG es 2001:1200:C1:3::1/64 mientras que el de el router ISP_EPS es 2001:1200:D1:3::1/64.
+Este protocolo se configuró en los routers, servidores y en el multilayer Switch. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF #(número que identificara al protocolo), donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. En este caso para la configuración para el OSPF que se configuro en IPv6 se utilizo el identificador OSPF 10 mientras que el OSPF utilizado en IPv4 se utilizo el identificador OSPF 1. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera una topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección IP de uno de los dispositivos(imaginemos que se está configurando el router 1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (básicamente la negación de la máscara) y para acabar el comando se debe de agregar "área 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados.
+
+Ejemplo configuracion
+
+Router ospf 1
+Network 191.90.1.16 0.0.0.3 area 0
+
+Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direccionamiento IPv6 a la hora de configurar OSPF 10, se utilizaron rutas estáticas: para configurar estas rutas se deve de utilizar el comando router-id “la ruta estática que se desea utilizar”
+
+Ejemplo configuración
+
+Ipv6 router ospf 10
+Router-id 1.1.1.1
+
+#####3.2.5.2 Configuración Protocolo EIGRP
+
+Para este laboratorio, en el cual se buscaba conseguir la coexistencia entre direcciones IPv4 y IPv6, se debia de configurar diferentes protocolos. En la red Wan(internet) la única que manejaba direccionamiento Ipv4 en la topología se podía observar que una parte de esta red era manejada por el protocolo OSPF mientras que la otra era manejada por el protocolo EIGRP.
+
+El protocolo EIGRP o Enhanced Interior Gateway Ruting Protocol es un protocolo de enrutamiento el cual permite que los routers tengan la capacidad de compartir información sobre las rutas disponibles y tomen decisiones de enrutamiento a partir de estas. Logrando asi que exista un intercambio de información de enrutamiento. Este protocolo Facilita la comunicación y el intercambio de información de enrutamiento entre routers, permitiendo que la red se adapte de manera eficiente a cambios en la topología y ofrezca rutas óptimas hacia destinos específicos.
+
+Como se configura este protocolo. La configuración es supersencilla, se debe sé ingresar al router y habilitar el protocolo EIGRP por medio del comando router eigrp y el número que identificara este proceso localmente. Seguidamente, se debe de definir las redes o rutas que se desean anunciar por medio del protocolo por medio del comando network seguido por la dirección de red que se quiere distribuir, seguida por la negación de se mascara. 
+
+
+Ejemplo configuracion
+Router eigrp 1
+network 192.168.1.0 0.0.0.255
+
+
+#####3.2.5.3 Configuración Protocolo Tunneling
+
+En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexión entre la Intranet Mad con las otras redes es necesario configurar este protocolo.
+
+Para configurar Tunneling es nesesario identificar dos routers los cuales llamaremos fronterisos estos routers deven de sportar Dual Stack ya que seran nuestro puntos de entrada y salida del tunnel y donde ocurrira el ecampsulamiento. En la topologia, los routes que mejor cumplen esta funcion son ISP_BOG y ISP_ESP dado que se ecuentran coenctados por un lado a las redes IPV6 y a su vez a la red Ipv4. Una vez identificado estos routers se debe de configurar el router de entrada en el cual se realizara la ecapsulacion de la red Ipv6 en Ipv4. Dicha configuracion deve de realizarce en el comand line y utilizar los siguientes comandos: interface tunnel 10, ipv6 address (dirección IPv6), tunnel source (puerto de entrada de la informacion IPv6) y tunnel destination (dirección IPv4 del punto de salida). Ahora bien, dado que se esta trabando meidante el Protocolo OSPF se debe de agregar un comando mas para que el rpotocolo utilice la nueva interfaz de tunel creada por medio del comando: Ipv6 ospf 10 area 0. Una vez acabada esta configuracion se deve de replicar la misma configuracion en el router de salida. El espacio de direccionamiento ipv6 utilizado en el router ISP_BOG es 2001:1200:C1:3::1/64 mientras que el de el router ISP_EPS es 2001:1200:D1:3::1/64.
+
+Ejemplo configuracion
+
+Interface Tunnel 0
+Mtu 1416
+Ipv6 address 2001:1200:C1:3::1/64
+Tunnel source Serial 10/0/0
+Tunnel destination 191.90.1.13
+
 
 
 ### 3.3 Verificación General
