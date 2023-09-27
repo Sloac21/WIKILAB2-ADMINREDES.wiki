@@ -35,7 +35,7 @@ Para configurar la topología necesaria en el laboratorio, empleamos el material
 
 Como se mencionó anteriormente la topología de red que se debía construir contaba con 4 redes. Cada una de estas contaba con su propio espacio de red y/o IP’s, al igual que una serie de dispositivos. Teniendo esto en cuenta la información de direccionamiento jugaría un papel crucial para el correcto funcionamiento de la topología y el cumplimiento con los objetivos del laboratorio. Esta Información podía ser manejada o administrada de dos maneras, manual o automatica. La forma de decidir cuál utilizar depende exclusivamente de las funcionalidades o necesidades que tuviera el dispositivo configurado. En este caso, cuando se configuraron las interfaces de red de los nodos terminales se utilizó el protocolo DHCP; es decir de manera automática. Por el contrario de aquellos dispositivos no pertenecientes a estos grupo, los cuales fueron configurados de manera manual, con el objetivo de que cumpliran la funcion requerida en la topología. Estos fueron todos los routers y switches, como también los servidores.
 
-Aclarado esto, se debe de recordar que uno de los objetivos del laboratorio es lograr implementar redes IPv6 y que coexistan con redes IPv4. Si se observa la topología y los espacios de direccionamiento brindados por el docente, se puede observar que la WAN o “Internet” tiene un espacio de direccionamiento IPv4, al contrario de todas las demás la cual cuentan con un espacio de direccionamiento IPV6. Por lo cual se tuvo que realizar un esquema de direccionamiento a partir de IPv4 e IPv6. Los espacios de direccionamiento IPv6 dados fueron: para la red “Intranet BOG” se nos brindó el espacio 2001:1200:AX::/48, para la red “Intranet MAD” se nos brindó el espacio “2001:1200:BX::/48 y para la red “Lan Servidores” de dio: 2001:1200:CX::/48. Ahora el espacio IPv4 brindado para la WAN “Internet” fue: 190.90.x.0/24. En esta ocasión la única red con un requisito dado de host que debía tener fue la red “Lan Servidores” con un requisito de 10 host. Además de esta, se le dio la libertad al grupo de trabajo de analizar la funcionalidad de cada una de las redes y determinar a partir de este análisis realizar el subneteo con el espacio pertinente para cada una de ellas. Ademas, analizado cada una de las redes, la red intranet BOG y Intranet MAD contaban con 5 vlans, siendo estas VoIP, Guest, Internal, Server y ServerPool las cuales se les debía de tomar en cuenta para realizar el subneteo.
+Aclarado esto, se debe de recordar que uno de los objetivos del laboratorio es lograr implementar redes IPv6 y que coexistan con redes IPv4. Si se observa la topología y los espacios de direccionamiento brindados por el docente, se puede observar que la WAN o “Internet” tiene un espacio de direccionamiento IPv4, al contrario de todas las demás la cual cuentan con un espacio de direccionamiento IPV6. Por lo cual se tuvo que realizar un esquema de direccionamiento a partir de IPv4 e IPv6. Los espacios de direccionamiento IPv6 dados fueron: para la red “Intranet BOG” se nos brindó el espacio 2001:1200:A1::/48, para la red “Intranet MAD” se nos brindó el espacio “2001:1200:B1::/48 y para la red “Lan Servidores” de dio: 2001:1200:C1::/48. Ahora el espacio IPv4 brindado para la WAN “Internet” fue: 190.90.1.0/24. En esta ocasión la única red con un requisito dado de host que debía tener fue la red “Lan Servidores” con un requisito de 10 host. Además de esta, se le dio la libertad al grupo de trabajo de analizar la funcionalidad de cada una de las redes y determinar a partir de este análisis realizar el subneteo con el espacio pertinente para cada una de ellas. Ademas, analizado cada una de las redes, la red intranet BOG y Intranet MAD contaban con 5 vlans, siendo estas VoIP, Guest, Internal, Server y ServerPool las cuales se les debía de tomar en cuenta para realizar el subneteo.
 
 Para realizar el subneteo de IPv6, a comparación de el subneteo de IPv4, es más sencillo de lograr. Para realizar el subneteo se debe de tener claro que una IPv6 cuenta con un apartado de Global Routing Prefix o mayor mente conocido como el prefix Id que es el identificador de la red. En este caso dado que todas nuestras IPv6 son /48 esos primeros 48 bits son el global routing prefix de cada uno de ellos. Ahora bien, dado que tenemos una prefijo de /48 eso significa que contamos con un espacio de /16 o 2^16 para crear y hacer nuestras subredes. Para hacer el subneteo se debe dejar el prefijo dado quieto y comenzar a jugar con esos 16 bits anteriormente mencionados. Por lo cual si tomamos en cuenta el espacio de direccionamiento dado para la intranet BOG 2001:1200:AX::/48 para realizar de subneteo se debia de dejar el prefijo quieto es decir 2001:1200:AX y comenzar a crear subredes, por ejemplo 2001:1200:AX:0001::/64, 2001:1200:AX:0002::/64, 2001:1200:AX:0003::/64, 2001:1200:AX:0004::/64, 2001:1200:AX:0005::/64, 2001:1200:AX:0006::/64, 2001:1200:AX:0007::/64, 2001:1200:AX:0008::/64, 2001:1200:AX:0009::/64, 2001:1200:AX:000A::/64 y así sucesivamente. Ahora bien, dado que solo necesitamos 5 vlans para cada Intranet el grupo realizó el siguiente subneteo:Guest con el espacio 2001:1200:AX:0001::/64, Internal con el espacio 2001:1200:AX:0002::/64, Server con el espacio: 2001:1200:AX:0003::/64, Voip con el espacio 2001:1200:AX:0004::/64 y Native con el espacio, 2001:1200:AX:0005::/64. Terminado asi el subneteo de La red Intranet BOG; este mismo proceso se realizó de la misma manera para la "Intranet MAD" y para la red de Lan servidores se crearon dos espacio de direccionamiento uno para el servidor web y el  servidor DNS(revisar tabla de Subneteo).
 
@@ -45,7 +45,7 @@ Terminado el Subneteo de las redes IPv6, se realizó el proceso para el direccio
 Toda esta información, de los cuatro procesos realizados, se encuentra organizada e ilustrada en la Tabla de Subneteo (Imagen 3), construida a partir de los procesos mencionados anteriormente.
 
 
-![Imagen]()
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/TABLA%20SUBNETEO.png?raw=true)
 > Imagen - Tabla de subneteo.
 
 
@@ -62,14 +62,16 @@ Por el contrario, la configuración estática se aplica a dispositivos intermedi
 
 Imaginemos un servidor configurado por usuario. Su dirección IP nos permite acceder a él. Sin embargo, perderíamos acceso al servidor si esta dirección cambiará. Por ejemplo, si la dirección del servidor web cambiara constantemente, tendríamos que actualizar el servidor DNS constantemente, lo cual sería ineficiente y inconveniente.
 
+Dicha configuracion del DHCPv6 se mencionara mas adelante en su propio sector.
 
-![Imagen]()
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO.png?raw=true)
 > Imagen - Direccionamiento Intranet
 
-![Imagen]()
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DIRECCIONAMIENTO%202.png?raw=true)
 > Imagen - Direccionamiento
 
-![Imagen]()
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Direccionamiento%20Internet.png?raw=true)
 > Imagen- Direccionamiento Internet
 
  
@@ -107,9 +109,6 @@ La tabla de subneteo se utilizó para asignar la información de direccionamient
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20Server%20DHCP.png?raw=true)
 > Imagen - Confirguracion Basica servidores
 
-
-Con el fin de verificar la información puesta por DHCPv6 se encontrara asignada de manera correcta, se verificó meticulosamente que se hubieran configurado la IP y puerta de enlace de los dispositivos configurados de esta manera.
-
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Basica%20DHCP.png?raw=true)
 > Imagen -  Asignacion IP mascara de subred y puerta de enlace.
 
@@ -138,19 +137,11 @@ Después de completar las configuraciones básicas de los dos servidores, es nec
 ![Imagen ](https://github.com/Sloac21/WikiLab1/blob/7bca25c60ef9ca1841d28a515c8e6c32ededff6d/Config%20Avanzada%20Servidor%20WEB.png)
 > Imagen - Configuracion Avanzada servidor WEB
 
-Después de completar esta configuración, se puede proceder a configurar el servidor de DNS. Ingresar a servicios y seleccionar la opción DNS. El nombre del dominio, en este caso msj.org, que son las iniciales del grupo de trabajo, y la IP del servidor web.
+Después de completar esta configuración, se puede proceder a configurar el servidor de DNS. Ingresar a servicios y seleccionar la opción DNS. El nombre del dominio, en este caso msj.net, que son las iniciales del grupo de trabajo, y la IP del servidor web.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Configuracion%20Avanzada%20DNS.png?raw=true)
 > Imagen - Configuracion Avanzada servidor DNS
 
-
-#### 3.2.3 Configuración Avanzada Multilayer Switch
-
-Para completar la configuración del Multilayer Switch, se deben de realizar diferentes pasos. El primero es creando las Vlans directamente en él. Esto se logra por medio de la comand line y los siguientes comandos: Config terminal, todos los nombres de la vlan e.j Vlan 40, luego de ser agregados toca agregar su información de direccionamiento por medio de int "nombre de la Vlan", Ip add "Ip que se desea asignar a la Vlan" y así para cada una de las vlans. Una vez acabado este proceso se deberá de asignar los puertos troncales, es decir, los puertos Gigabit. Esto se logra por medio de los siguientes comandos: int range gig1/0/1-3(utilizando este comando se pueden configurar los 3 puertos a la vez), luego por medio del comando "switchport trunk encapsulation dotlq, al igual que activar el modo de switch con sw mode trunk. Además de esta configuración se le debe de activar el Ip routing por medio del comando "Ip routing", al igual, que activar la interfaz conectada al router para que este sea el encargado de enrutar los paquetes.
-
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/13980b916a6c7244dcd9a52e38f02a7123a7a353/Config%20Avanzada%20MultiSW.png)
-> Imagen - Configuracion Avanzada servidor DNS
 
 #### 3.2.4 Configuración Avanzada IP Phones
 
@@ -166,15 +157,10 @@ Es importante recalcar que se debio configurar el servicio DHCP para asignar rut
 
 Configurar un protocolo que pudiera calcular la ruta más corta y eficiente fue importante para este laboratorio. Esto se debe a que existen varias formas de llegar al destino o dispositivo deseado en la topología dada. Por lo tanto, el grupo de trabajo utilizó el protocolo OSPF, que es "Open shortest path first", para optimizar y mejorar la eficiencia del laboratorio. Este protocolo fue elegido por su eficiencia, estabilidad (ya que se utiliza en redes de gran escala), rápido funcionamiento y/o convergencia y, lo que es más importante, su capacidad para adaptarse a cambios de topología.
 
-Este protocolo se configuró en los routers, servidores y en el multilayer Switch. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF 1 donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera ana topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección Ip de uno de los dispositivos(imaginemos que se está configurando el router1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (basicamente la negacion de la mascara) y para acabar el comando se debe de agregar "area 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados.
+Este protocolo se configuró en los routers. Su configuración consiste en entrar al command line de cada uno de ellos e ingresar al nivel (config#) y utilizar los siguientes comandos: router OSPF 1 donde debe de ingresar al siguiente apartado (config-router) si se estuviera configurando en el router. Una vez ingresado se deben de agregar los direcciones de los dispositivos conectados directamente al dispositivo que se está configurando. Por ejemplo, si se tuviera ana topología con 3 routers conectados entre sí, se deberá de agregar la dirección de los dos que se encuentran conectados. Utilizando el comando "network" seguido por la dirección Ip de uno de los dispositivos(imaginemos que se está configurando el router1, se debe de agregar la dirección del R2 y R3), a su vez se debe de poner la máscara de subred de la red agregada, sin embargo, esta se deberá de escribir de forma volteada. Esto es mayormente conocido como WILD CARD donde si la máscara de subred es 255.255.255.0 se deberá de escribir de la siguiente manera 0.0.0.255 (basicamente la negacion de la mascara) y para acabar el comando se debe de agregar "area 0". Se deberá ver de la siguiente manera: "network 191.90.1.18 0.0.0.255 area 0" este proceso se deberá de realizar para todas las redes y en los dispositivos seleccionados. Esto fue configurado en los routers ISP_FL, ISP_BOG, ISP_ESP.
 
-##### 3.2.5.2 Configuración Protocolo NAT
 
-La traducción de la información de direccionamiento de privada a pública fue otro protocolo que se volvió útil en el laboratorio. Esto se debe a que las intranets guardan datos privados, pero si se desea acceder an un servidor o página web, se requiere una dirección pública. Si no lo hace, no podrá acceder a las páginas o dispositivos deseados. Sin embargo, se empleó un protocolo dinámico, particularmente PAT, en lugar del NAT. Se optó por este protocolo porque en el documento del maestro, todos los espacios de red, especialmente los de la intranet, eran privados y no se ofrecían espacios públicos. A su vez, no sé específico cuál protocolo utilizar para esta traducción, por lo cual, en la investigación del equipo, el protocolo que más se adaptaba a nuestra problemática fue el PAT.
-
-Para configurar PAT, primero se debe acceder al dispositivo deseado en la línea de comandos y ejecutar los siguientes comandos. Es importante aclarar que el grupo de trabajo tiene solo una dirección IP4 para que varios host puedan usar solo una IP pública. Los pasos para lograr esto son los siguientes: el comando "ip nat inside source list 1 interface" "puerto por el cual llegara la información de los hosts" sobrecarga. Después de ejecutar este comando, debe tener acceso a la red a la que llegarán los hosts, ya que todos los hosts del invitado están en la vlan del invitado, por lo que debe tener acceso an esta vlan para que todos los hosts de esta red sean traducidos al llegar al dispositivo que se está configurando. Esto se puede lograr utilizando el comando "acces-list 1 permite "ip de la red" y la máscara de subred volteada o la tarjeta WiLD. El proceso se completa con la inclusión de la "interface "puerto de entrada" (e.j serial), la "interface "puerto de salida" (e.j serial) y la "ip nat inside". Una vez acabado, se deberá de realizar el mismo proceso para todas aquellas redes que desea que la información de sus hosts sea traducida.
-
-##### 3.2.5.3 Configuración Protocolo Tunneling
+##### 3.2.5.2 Configuración Protocolo Tunneling
 
 En el contexto de este laboratorio, donde se buscaba la coexistencia entre direcciones Ipv4 y Ipv6, se hizo nesesario configura Tunneling. El cual permite la ecapsulacion de paquetes ipv6 en paquetes ipv4 para su traporte a traves d euna red ipv4 y luego descapsuarlos nuevamente a paquetes Ipv6. En la topologia trabajada las redes Intranet BOG y MAD al igual que la red lan se servidores trabajan con direcciones Ipv6, no obstante la red Wan(Internet) tiene direcciones Ipv4 por lo cual si se desea tener una conexion entre la Intranet Mad con las otras redes es nesesario configurar este protocolo.
 
@@ -193,6 +179,7 @@ Para poder comprobar la correcta configuración de los routers y switches se uti
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/Verificacion%20Router.png?raw=true)
 > Imagen - Verificacion Router
+
 
 #### 3.3.2 Verificación DHCP
 
@@ -225,14 +212,12 @@ Al buscar comprobar la correcta asignación de las Vlans es totalmente necesario
 
 Si se quiere verificar la conectividad de las Vlans es necesario utilizar el comando "ping" dado que este nos permite de manera rápida y concisa revisar si existe la comunicación en las Vlans. En primer lugar, se revisa si dicha comunicación se puede lograr entre dispositivos de la misma Vlan.
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/8ede39ad1dd9d646654fc09a26efcda15a330af7/Verificacion%20misma%20Vlan%20PC1-PC3.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/PING%20MISMO%20VLAN.png?raw=true)
 > Imagen - Verificación misma Vlan
 
 Por otro lado, se utilizó el mismo proceso para comprobar la conexión entre dos dispositivos pertenecientes a otra Vlan. Confirmando así la correcta comunicación y configuración de las mismas.
 
-CAMBIAR...
-![Imagen ](https://github.com/Sloac21/WikiLab1/blob/8ede39ad1dd9d646654fc09a26efcda15a330af7/Verificacion%20diferente%20Vlan%20PC5-PC6.png)
+![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/PING%20DIF%20VLAN.png?raw=true)
 > Imagen - Verificación diferente Vlan
 
 #### 3.3.5 Verificación servidores WEB Y DNS
