@@ -469,9 +469,12 @@ El query sale de la intranet y llega al Router2_ESP el cual mandara la informaci
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/cc2910994231a902c93bbf00fcbb59c318d41fad/Tunnel%20Pc6%20request.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
-El query se desplaza por el internet llegando al Router_Bogota que le dará paso a la red "LAN Servidores".
+El query se desplaza por el internet llegando al Router_Bogota el cual descomprime la informacion IPv4 y la vuelve IPv6 que le dará paso a la red "LAN Servidores".
 
 ![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/632d398ee58b602f527fa6748aed90b6777561c2/PC6%20Request%20-%20wan%20Internet.png)
+> Imagen- flujo bidireccional pc6-pagina web
+
+![Imagen](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/06337d3d6e0f0fe1b228391f7efdbf49d4867a24/Salida%20Tunnel%20Pc6.png)
 > Imagen- flujo bidireccional pc6-pagina web
 
 El query llega al servidor DNS para acceder al dominio y manda una respuesta.
