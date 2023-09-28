@@ -125,7 +125,7 @@ Para la configuración de este dispositivo, al ser uno nunca antes utilizado, se
 
 #### 3.2.1 Configuración Avanzada Servidores DHCP
 
-Después de completar las configuraciones básicas de los servidores DHCPv6, se debe activar los servicios DHCPv6 en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Cada uno de ellos debería incluir una puerta de enlace, un servidor DNS, la primera IP, una mascará de subred y un número de usuarios.
+Después de completar las configuraciones básicas de los servidores DHCPv6, se debe activar los servicios DHCPv6 en la puerta de enlace correspondiente de cada Intranet. El proceso se lleva a cabo en la sección de servicios, donde se deben agregar los Vlans correspondientes de cada una de las redes. En "Intranet BOG" existen 5 Vlans (VLAN: Voip, Guest, internal, server y native) mientras que en "Intranet MAD" existen otras 5 Vlans (VLAN: Voip, Guest, internal, server y serverpool). Las VLANS Voip, Guest, internal y server utlizaran asignacion de direcciones, especificamente guest e internal utilizara asignacion de DNS server, esto se consigue activando la bandera "Other \config\flag". La unica que no usa direccionamiento dinamico es native.
 
 ![Imagen ](https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/DHCP%20POOL.png?raw=true)
 > Imagen - Creacion y asignacion de Vlans Servidores
