@@ -221,9 +221,9 @@ Ipv6 route 2001:1200:D1:1::/64 2001:1200:D1:3::1
 
 ##### 3.2.5.4 Redistribute 
 
-Teniendo en cuenta que se trabajo con diferentes protocolos en ipv4 y ipv6 fue nesesario que esta informacion configurada en cada uno de ellos fuera distribuida entre todos los elementos de red. Con el fin, de permitir que todos los protocolos de erutamiento configurados trabajen de manera correcta y puedan coexistir al mismo tiempo, por medio del intercambio de informacion del enrutamiento. Es nesesario utilizarlo cuando se trabaja en coexistencia o en un entorno donde se trabajen con direcciones mixtas como en este caso IPv4 y Ipv6.
+Teniendo en cuenta que se trabajo con diferentes protocolos fue nesesario que esta informacion configurada en cada uno de ellos fuera distribuida entre todos los elementos de red. Con el fin, de permitir que todos los protocolos de erutamiento configurados trabajen de manera correcta y puedan coexistir al mismo tiempo, por medio del intercambio de informacion del enrutamiento. Es nesesario utilizarlo cuando se trabaja en coexistencia o en un entorno donde se trabajen con protocolos distintos como en este caso OSPF y EIGRP(IPv4).
 
-En el caso de nuestra topologia, cuando se configuran OSPF y EIGRP para IPv4 y OSPF para IPv6 en la misma red, es posible que los protocolos no compartan automáticamente información de enrutamiento entre sí debido a sus diferencias de versión o protocolo. Para resolver esto, se emplea la redistribución. La forma de configurarlo es utilizando el comando redistribute y el protocolo al cual se desea desistribuir. En este caso en EIGRP IPv4 se deveria de configurar de la siguiente manera:
+En el caso de nuestra topologia, cuando se configuran OSPF y EIGRP para IPv4 y OSPF y estaticas para IPv6 en la misma red, es posible que los protocolos no compartan automáticamente información de enrutamiento entre sí debido a sus diferencias de protocolo. Para resolver esto, se emplea la redistribución. La forma de configurarlo es utilizando el comando redistribute y el protocolo al cual se desea desistribuir. En este caso en EIGRP IPv4 se deveria de configurar de la siguiente manera:
 
 redistribute ospf 1 metric 10000 100 255 1 1500
 
