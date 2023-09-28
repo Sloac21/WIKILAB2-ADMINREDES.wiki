@@ -166,6 +166,8 @@ Router ospf 1
 
 Network 191.90.1.16 0.0.0.3 area 0
 
+**Configuracion OSPF para IPV&**
+
 Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direccionamiento IPv6 a la hora de configurar OSPF 10, se utilizaron rutas estáticas: para configurar estas rutas se deve de utilizar el comando router-id “la ruta estática que se desea utilizar”
 
 Ejemplo configuración
