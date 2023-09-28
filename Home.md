@@ -168,7 +168,7 @@ Network 191.90.1.16 0.0.0.3 area 0
 
 **Configuracion OSPF para IPV&**
 
-Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direccionamiento IPv6 a la hora de configurar OSPF 10, se utilizaron rutas estáticas: para configurar estas rutas se deve de utilizar el comando router-id “El id del router” y luego fue nesario q idicar en las interfaces que utilicen ospf 10 en area 0.
+Ahora bien, el OSPF que se configuró en los dispositivos que manejaban un direccionamiento IPv6 a la hora de configurar OSPF 10. Para configurar estas rutas se deve de utilizar el comando router-id “El id del router” y luego fue nesario indicar en las interfaces que utilizarian este protocolo lo siguiente: ospf 10 en area 0.
 
 Ejemplo configuración
 
