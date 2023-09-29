@@ -236,10 +236,15 @@ redistribute static.
 
 ##### 3.2.5.4 Access List
 
-Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primeros crearemos el ACL para IPv6, le tenemos que dar un nombre para despues poder asignarlo, que nos pueda decir si sera de entrada o salida.
+Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y configurar el Access List (ACL), de esta forma se podra dar acceso y denegacion a los servicios propuestos en el problema del laboratorio, para esto mismo se debera configurar el mismo en el router con las reglas estipuladas para darle su comportamiento deseado. Para esto mismo primeros crearemos el ACL para IPv6 dandole un nombre (ipv6-acl) para despues poder asignarlo a cada una de las interfaces requeridas, en este caso Fa0/0.10 y Fa0/0.20, para seguidamente aclarar si se aplicaria a la entrada de paquetes o a la salida de paquetes.
 
-Para esto mismo deberemos darle las direcciones IPv6 de origen y destino, se podra agregarle los protocolos y puertos que seran usados por ACL para mayor versatilidad en su funcionamiento y ser mas preciso en sus reglas de acceso o salida. Una ves creado el ACL con sus respectivas reglas, se debera asignar dicho ACL al dispositivo que va a monitoriear y filtrar el trafico.
+Para esto mismo deberemos darle las direcciones IPv6 de origen y destino, donde ademas se podra agregarle los puertos que seran usados por ACL para mayor versatilidad en su funcionamiento y ser mas preciso en sus reglas de acceso o salida. Una ves creado el ACL con sus respectivas reglas, se debera asignar dicho ACL al dispositivo, e interfaces mencionadas anteriormente, que va a monitoriear y filtrar el trafico. Se configuro de la siguiente manera: 
 
+ipv6 access-list ipv6-acl
+ deny tcp 2001:1200:A1:2::/64 host 2001:1200:C1:1::2 eq 443
+ deny tcp 2001:1200:A1:1::/64 host 2001:1200:C1:1::2 eq www
+ permit tcp any any
+ permit ipv6 any any
 
 
 ### 3.3 Verificación General
