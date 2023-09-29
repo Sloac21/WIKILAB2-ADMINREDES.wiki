@@ -549,7 +549,7 @@ A pesar de los desafíos y obstáculos que encontramos durante el proyecto, nues
 [6] JLSOFTWARE, “Dhcp y Vlans Ipv4 en Switch multicapa | 2021 Cisco Packet Tracer,” YouTube. Feb. 25, 2021. [YouTube Video]. Available: https://www.youtube.com/watch?v=13ksikxagQw
 
 [7]
-“Configure InterVLAN Routing on Layer 3 Switches,” Cisco, Sep. 2023. https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html (accessed Sep. 29, 2023).
+Log Bug Cisco Packet Tracer - https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/crash.dmp.log.
 ‌
 ‌
 ‌
