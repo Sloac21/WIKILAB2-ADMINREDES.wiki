@@ -526,19 +526,21 @@ A pesar de los desafíos y obstáculos que se presentaron a lo largo del proyect
 ***
 ## 7. Referencias
 
-[1] J. M. Aranda, "LA1 - Redes y Servicios IPv4_v2.0", 2023, Documento Laboratorio No. 1, Chía, Colombia.
+[1] J. M. Aranda, "LA2 - Redes y Servicios IPv4_v2.0", 2023, Documento Laboratorio No. 1, Chía, Colombia.
 
 [2] J. M. Aranda, "Lecture#2", DHCPv4, NAT, ACL . Slides, Chía, Colombia, Content Library.
 
-[3] Moy, J. (1998, April). RFC 2328: OSPF Version 2. IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc2328#appendix-A
+[3] “Configure InterVLAN Routing on Layer 3 Switches,” Cisco, Sep. 2023. https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html (accessed Sep. 29, 2023).
 
-[4] (2020). Itexamanswers.net. https://itexamanswers.net/ccna-3-v7-0-curriculum-module-6-nat-for-ipv4.html#google_vignette
-
+[4] S. Empson, “Configuration Example: IPv6 Inter-VLAN Communication > Implementing Inter-VLAN Routing | Cisco Press,” Ciscopress.com, 2020. https://www.ciscopress.com/articles/article.asp?p=3004580&seqNum=5 (accessed Sep. 29, 2023).
+‌
 [5] Rodriguez, S. (2020). Protocolo de Enrutamiento OSPF Packet Tracer [YouTube Video]. In YouTube. https://www.youtube.com/watch?v=0sWL3SuF3qQ
 
 [6] JLSOFTWARE, “Dhcp y Vlans Ipv4 en Switch multicapa | 2021 Cisco Packet Tracer,” YouTube. Feb. 25, 2021. [YouTube Video]. Available: https://www.youtube.com/watch?v=13ksikxagQw
 
-[7] Log Bug Packet Tracer - https://github.com/Sloac21/WIKILAB2-ADMINREDES/blob/main/crash.dmp.log
+[7]
+“Configure InterVLAN Routing on Layer 3 Switches,” Cisco, Sep. 2023. https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html (accessed Sep. 29, 2023).
+‌
 ‌
 ‌
 
