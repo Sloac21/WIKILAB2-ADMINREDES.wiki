@@ -241,9 +241,9 @@ Teniendo en cuenta que nos solicitan filtrado de paquetes, se debera usar y conf
 Para esto mismo deberemos darle las direcciones IPv6 de origen y destino, donde ademas se podra agregarle los puertos que seran usados por ACL para mayor versatilidad en su funcionamiento y ser mas preciso en sus reglas de acceso o salida. Una ves creado el ACL con sus respectivas reglas, se debera asignar dicho ACL al dispositivo, e interfaces mencionadas anteriormente, que va a monitoriear y filtrar el trafico. Se configuro de la siguiente manera: 
 
 ipv6 access-list ipv6-acl
-
+***
 deny tcp 2001:1200:A1:2::/64 host 2001:1200:C1:1::2 eq 443
-
+***
 deny tcp 2001:1200:A1:1::/64 host 2001:1200:C1:1::2 eq www
 
 permit tcp any any
